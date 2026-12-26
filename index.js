@@ -6,11 +6,14 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 
 import { LANGS, LIMITS, MODELS } from './lib/config.js';
-import { parseTurn, parseTts } from './lib/validate.js';
+import QRCode from 'qrcode';
+import { parseTurn, parseTts, parseRoomTurn } from './lib/validate.js';
 import { transcribe } from './lib/stt.js';
 import { translateStream } from './lib/translate.js';
 import { synthesize } from './lib/tts.js';
 import { accessGuard, rateLimit } from './lib/guard.js';
+import { RoomStore, RoomError, runTurn } from './lib/rooms.js';
+import { attachRooms } from './lib/ws-server.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -26,6 +29,7 @@ const upload = multer({
     },
 });
 
+const rooms = new RoomStore();
 const app = express();
 if (process.env.TRUST_PROXY) app.set('trust proxy', Number(process.env.TRUST_PROXY) || process.env.TRUST_PROXY);
 app.disable('x-powered-by');
@@ -111,6 +115,54 @@ api.post('/tts', async (req, res) => {
     res.set({ 'Content-Type': 'audio/mpeg', 'Cache-Control': 'no-store' }).send(mp3);
 });
 
+// Create a room (needs the access code, like everything that can start spending).
+api.post('/rooms', (req, res) => {
+    try {
+        const room = rooms.create(req.body?.type);
+        res.json({ code: room.code, hostKey: room.hostKey, type: room.type });
+    } catch (err) {
+        if (!(err instanceof RoomError)) throw err;
+        res.status(err.code === 'too-many-rooms' ? 503 : 400).json({ error: err.message, code: err.code });
+    }
+});
+
+// Inside a room, the room token is the pass: guests who joined by QR code need no access code.
+const roomApi = express.Router({ mergeParams: true });
+roomApi.use(rateLimit({ max: Number(process.env.RATE_LIMIT_PER_MIN) || 40 }));
+
+roomApi.get('/qr.svg', async (req, res) => {
+    const room = rooms.get(req.params.code);
+    if (!room) return res.status(404).end();
+    const proto = req.secure || req.get('x-forwarded-proto') === 'https' ? 'https' : req.protocol;
+    const svg = await QRCode.toString(`${proto}://${req.get('host')}/?join=${room.code}`, { type: 'svg', margin: 1, errorCorrectionLevel: 'M' });
+    res.set({ 'Content-Type': 'image/svg+xml', 'Cache-Control': 'private, max-age=3600' }).send(svg);
+});
+
+roomApi.use(express.json({ limit: '64kb' }), (req, res, next) => {
+    const room = rooms.get(req.params.code);
+    if (!room) return res.status(404).json({ error: 'Room not found', code: 'room-not-found' });
+    const person = room.findByToken(req.get('x-room-token'));
+    if (!person) return res.status(403).json({ error: 'Not a member of this room', code: 'not-joined' });
+    req.room = room;
+    req.person = person;
+    next();
+});
+
+roomApi.post('/turn', upload.single('audio'), (req, res) => {
+    const { text } = parseRoomTurn(req.body, Boolean(req.file));
+    if (req.room.type !== 'chat') return res.status(400).json({ error: 'This room is for live captions' });
+    // Results go to everyone (including the sender) over the WebSocket.
+    runTurn(req.room, req.person, req.file ? { buffer: req.file.buffer, mimetype: req.file.mimetype, filename: req.file.originalname || 'recording.webm' } : { text });
+    res.status(202).json({ ok: true });
+});
+
+roomApi.post('/tts', async (req, res) => {
+    const { text, lang } = parseTts(req.body);
+    const mp3 = await synthesize(text, lang);
+    res.set({ 'Content-Type': 'audio/mpeg', 'Cache-Control': 'no-store' }).send(mp3);
+});
+
+app.use('/api/rooms/:code', roomApi);
 app.use('/api', api);
 
 // Errors before streaming starts (validation, upload limits, auth, TTS failures).
@@ -130,9 +182,10 @@ function publicError(err) {
 }
 
 const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => {
+const server = app.listen(PORT, () => {
     console.log(`\n  HuRuHuRu running → http://localhost:${PORT}`);
     console.log(`  models: stt=${MODELS.stt} chat=${MODELS.chat} tts=${MODELS.tts}`);
     if (!process.env.ACCESS_CODE) console.log('  ACCESS_CODE is not set: anyone who can reach this server can use your OpenAI key');
     console.log('');
 });
+attachRooms(server, rooms);

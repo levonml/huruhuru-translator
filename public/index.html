@@ -15,63 +15,121 @@
 </head>
 
 <body>
+    <!-- Choose a mode -->
+    <div id="modes" class="screen hidden">
+        <div class="card">
+            <div class="ui-langs" id="uiLangs"></div>
+            <div class="title">HuRuHuRu</div>
+            <div class="subtitle" data-i18n="tagline"></div>
+            <div class="field-label" data-i18n="chooseMode"></div>
+            <div class="mode-list">
+                <button class="mode-card" type="button" data-mode="phone">
+                    <span class="mode-icon">📱</span>
+                    <span class="mode-text"><b data-i18n="modePhone"></b><small data-i18n="modePhoneDesc"></small></span>
+                </button>
+                <button class="mode-card" type="button" data-mode="room">
+                    <span class="mode-icon">👥</span>
+                    <span class="mode-text"><b data-i18n="modeRoom"></b><small data-i18n="modeRoomDesc"></small></span>
+                </button>
+                <button class="mode-card" type="button" data-mode="live">
+                    <span class="mode-icon">🎧</span>
+                    <span class="mode-text"><b data-i18n="modeLive"></b><small data-i18n="modeLiveDesc"></small></span>
+                </button>
+            </div>
+            <form class="join-form" id="joinForm">
+                <label class="hint-text" for="joinCode" data-i18n="haveCode"></label>
+                <div class="composer">
+                    <input class="text-input" id="joinCode" maxlength="7" autocomplete="off" autocapitalize="characters" placeholder="ABC234" />
+                    <button class="send" type="submit" data-i18n="join"></button>
+                </div>
+            </form>
+        </div>
+    </div>
+
     <!-- Access code (only when the server requires one) -->
     <div id="gate" class="screen hidden">
         <form class="card" id="gateForm">
+            <button class="back-link" type="button" id="gateBack">← <span data-i18n="back"></span></button>
             <div class="title">HuRuHuRu</div>
-            <div class="subtitle">Enter the access code</div>
+            <div class="subtitle" data-i18n="accessCode"></div>
             <input class="text-input" id="gateCode" type="password" autocomplete="current-password" required />
             <div class="form-error" id="gateError"></div>
-            <button class="primary" type="submit">Continue</button>
+            <button class="primary" type="submit" data-i18n="continue"></button>
         </form>
     </div>
 
-    <!-- Setup: who speaks what -->
+    <!-- One phone: who speaks what -->
     <div id="setup" class="screen hidden">
         <div class="card">
-            <div class="title">HuRuHuRu</div>
+            <button class="back-link" type="button" id="setupBack">← <span data-i18n="changeMode"></span></button>
+            <div class="title" data-i18n="modePhone"></div>
             <div class="subtitle">Հայերեն · Русский · Magyar · English</div>
 
             <div class="people">
                 <div class="person-setup" data-person="a">
-                    <h2>You</h2>
+                    <h2 data-i18n="you"></h2>
                     <div class="field">
-                        <div class="field-label">Speak</div>
+                        <div class="field-label" data-i18n="language"></div>
                         <div class="lang-choices" data-role="lang"></div>
                     </div>
                     <div class="field">
-                        <div class="field-label">I am</div>
+                        <div class="field-label" data-i18n="gender"></div>
                         <div class="choices" data-role="gender"></div>
                     </div>
                 </div>
                 <div class="person-setup" data-person="b">
-                    <h2>Other person</h2>
+                    <h2 data-i18n="otherPerson"></h2>
                     <div class="field">
-                        <div class="field-label">Speaks</div>
+                        <div class="field-label" data-i18n="language"></div>
                         <div class="lang-choices" data-role="lang"></div>
                     </div>
                     <div class="field">
-                        <div class="field-label">Is</div>
+                        <div class="field-label" data-i18n="gender"></div>
                         <div class="choices" data-role="gender"></div>
                     </div>
                 </div>
             </div>
-            <div class="hint-text" style="margin: -6px 0 16px">Gender is optional. It makes Russian grammar right (я пошёл / я пошла).</div>
+            <div class="hint-text" style="margin: -6px 0 16px" data-i18n="genderHint"></div>
 
             <div class="field">
-                <div class="field-label">Layout</div>
-                <div class="choices" id="layoutChoices" style="--accent: var(--a)">
-                    <button class="choice small" data-layout="face" type="button">⇅ Face to face (phone on the table)</button>
-                    <button class="choice small" data-layout="side" type="button">⇆ Side by side</button>
+                <div class="field-label" data-i18n="layout"></div>
+                <div class="choices" data-role="layouts" style="--accent: var(--a)">
+                    <button class="choice small" data-layout="face" type="button" data-i18n="faceToFace"></button>
+                    <button class="choice small" data-layout="side" type="button" data-i18n="sideBySide"></button>
                 </div>
             </div>
 
-            <button class="primary" id="startBtn" type="button">Start talking</button>
+            <button class="primary" id="startBtn" type="button" data-i18n="startTalking"></button>
         </div>
     </div>
 
-    <!-- Conversation (built by app.js) -->
+    <!-- One phone conversation (built by phone.js) -->
     <main id="convo" class="hidden"></main>
+
+    <!-- Room / live: my language and name -->
+    <div id="profile" class="screen hidden">
+        <form class="card" id="profileForm" style="--accent: var(--a)">
+            <button class="back-link" type="button" id="profileBack">← <span data-i18n="back"></span></button>
+            <div class="title" id="profileTitle"></div>
+            <div class="room-code hidden" id="profileSub"></div>
+            <div class="field">
+                <div class="field-label" data-i18n="myLanguage"></div>
+                <div class="lang-choices" id="profileLangs"></div>
+            </div>
+            <div class="field">
+                <div class="field-label" data-i18n="yourName"></div>
+                <input class="text-input" id="profileName" maxlength="30" autocomplete="nickname" />
+            </div>
+            <div class="field">
+                <div class="field-label" data-i18n="gender"></div>
+                <div class="choices" id="profileGender"></div>
+            </div>
+            <button class="primary" type="submit" id="profileSubmit"></button>
+        </form>
+    </div>
+
+    <!-- Room / live screen (built by room.js) -->
+    <main id="room" class="hidden"></main>
 
     <div id="toast" class="toast hidden"></div>
     <audio id="player" preload="none"></audio>

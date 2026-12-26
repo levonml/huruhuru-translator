@@ -31,7 +31,7 @@ export function primeAudio() {
 }
 
 // The mic stream is kept open between turns: re-opening it costs time on every press.
-async function getStream() {
+export async function getStream() {
     if (stream && stream.getAudioTracks().every((t) => t.readyState === 'live')) return stream;
     stream = await navigator.mediaDevices.getUserMedia({
         audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
