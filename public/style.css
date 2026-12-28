@@ -909,6 +909,103 @@ input {
     gap: 8px;
 }
 
+/* Private translator */
+.room-title.grow {
+    flex: 1;
+}
+
+.room-title.grow b {
+    white-space: normal;
+}
+
+.bubble.draft {
+    background: transparent;
+    border-style: dashed;
+}
+
+.bubble.draft .main {
+    opacity: 0.7;
+}
+
+.bubble.draft .dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-right: 8px;
+    border-radius: 50%;
+    background: var(--rec);
+    animation: blink 1.2s step-start infinite;
+}
+
+.talk-list {
+    margin-top: 22px;
+    display: grid;
+    gap: 8px;
+}
+
+.talk-row {
+    display: grid;
+    gap: 2px;
+    text-align: left;
+    padding: 10px 14px;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    background: var(--glass);
+    min-width: 0;
+}
+
+.talk-row:hover {
+    background: var(--glass-strong);
+}
+
+.talk-row b {
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.talk-row small {
+    color: var(--muted);
+}
+
+.card.talk {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    max-height: 100%;
+    background: #16213e;
+}
+
+.card.talk .close {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+}
+
+.talk-text {
+    overflow-y: auto;
+    min-height: 0;
+    margin: 12px 0 16px;
+    user-select: text;
+    -webkit-user-select: text;
+}
+
+.talk-text p {
+    margin-bottom: 12px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.talk-text small {
+    display: block;
+    color: var(--muted);
+}
+
+.secondary.danger {
+    color: var(--err);
+}
+
 /* Invite overlay */
 .overlay {
     position: fixed;

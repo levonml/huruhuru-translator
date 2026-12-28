@@ -1,9 +1,9 @@
 // Minimal service worker: makes the app installable and opens it fast.
 // Network first (so updates show up at once), cached copy when offline.
-const CACHE = 'huruhuru-v2';
+const CACHE = 'huruhuru-v3';
 const SHELL = [
     './', 'index.html', 'style.css', 'app.js', 'common.js', 'phone.js', 'room.js', 'mic.js', 'recorder.js',
-    'live-audio.js', 'pcm-worklet.js', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png',
+    'live-audio.js', 'pcm-worklet.js', 'talks.js', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png',
 ];
 
 self.addEventListener('install', (e) => {

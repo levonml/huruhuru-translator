@@ -34,6 +34,19 @@ The phone listens continuously, with no buttons to press while someone talks. Us
 
 Live captions stop by themselves after 60 minutes (`LIVE_MAX_MINUTES`), or when the host leaves.
 
+### 🤫 Private translator
+For following a presentation or talk in your own language, just for you. It doesn't wait for the end of a sentence: a dimmed draft translation appears after a few words, corrects itself while the speaker continues, and settles when the sentence is finished.
+1. Choose **Private translator** and pick the language **you** want to read.
+2. Choose the **speaker's language** and press **Start listening**. Sit close to the speaker or a loudspeaker: distance matters most for quality.
+3. 🔊 reads finished sentences aloud. Use earphones. If the reading falls behind, it speeds up a little and skips older sentences.
+4. **Save the text** copies or downloads the talk. The last 10 talks are kept on your device and listed when you open this mode.
+
+Good to know:
+- Nobody else can join, and the server forgets the text when you leave (or 30 minutes after you disappear). Audio and text are still sent to OpenAI to be processed.
+- Keep the screen on and the app open: phones stop the microphone otherwise.
+- With Bluetooth earphones, some phones record from the earphones instead of their own microphone. Wired ones are safer.
+- After the time limit (`LIVE_MAX_MINUTES`), press Start again to continue the same talk.
+
 ## Run locally
 
 ```bash
@@ -76,7 +89,7 @@ Rooms live in the server's memory. A restart, a redeploy or Render's free tier g
 | `CHAT_MODEL` | `gpt-4.1-mini` | Translation (fast, non-reasoning) |
 | `TTS_MODEL` / `TTS_VOICE` | `gpt-4o-mini-tts` / `alloy` | Read aloud |
 | `TRANSLATE_PROVIDER` | `openai` | Translation backend; see `lib/translate.js` to add another (e.g. Claude) |
-| `LIVE_MAX_MINUTES` | 60 | Live captions stop by themselves after this long |
+| `LIVE_MAX_MINUTES` | 60 | Live captions and the private translator stop by themselves after this long |
 | `MAX_ROOMS` | 200 | Rooms at the same time |
 
 ## Code map
@@ -89,11 +102,13 @@ Rooms live in the server's memory. A restart, a redeploy or Render's free tier g
 - `lib/ws-server.js`: the room WebSocket protocol (join, presence, live audio in, messages out).
 - `lib/rooms.js`: rooms, people, and translating each message into every language present.
 - `lib/live.js` + `lib/segmenter.js`: streaming transcription, and cutting it into sentences at full stops and pauses.
+- `lib/drafter.js`: translates the unfinished sentence every few words (private translator).
 - `lib/translate.js`: the translation prompt and provider switch. Also `lib/stt.js`, `lib/tts.js`, `lib/validate.js`, `lib/guard.js`, `lib/config.js`.
 - `public/` (plain JS, no build step):
   - `app.js`: mode screen and routing.
   - `phone.js`: one-phone mode.
-  - `room.js`: rooms and live captions.
+  - `room.js`: rooms, live captions and the private translator.
+  - `talks.js`: talks saved on the device, copy and download.
   - `common.js`: interface text in 4 languages, and shared helpers.
   - `mic.js` + `recorder.js`: hold or tap recording.
   - `live-audio.js` + `pcm-worklet.js`: continuous 24 kHz audio for live captions.
@@ -104,4 +119,4 @@ Rooms live in the server's memory. A restart, a redeploy or Render's free tier g
 - Windows desktop browsers show flag emoji as letters (AM, RU…). Phones and macOS show flags.
 - In face-to-face mode the on-screen keyboard isn't rotated for the top person. Voice works best for them.
 - Armenian text-to-speech quality is weaker than for the other languages.
-- Live captions follow one speaker's language at a time. Switch it when the other person talks.
+- Live captions and the private translator follow one speaker's language at a time. Switch it when the other person talks.

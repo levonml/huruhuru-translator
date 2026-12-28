@@ -35,6 +35,10 @@
                     <span class="mode-icon">🎧</span>
                     <span class="mode-text"><b data-i18n="modeLive"></b><small data-i18n="modeLiveDesc"></small></span>
                 </button>
+                <button class="mode-card" type="button" data-mode="solo">
+                    <span class="mode-icon">🤫</span>
+                    <span class="mode-text"><b data-i18n="modeSolo"></b><small data-i18n="modeSoloDesc"></small></span>
+                </button>
             </div>
             <form class="join-form" id="joinForm">
                 <label class="hint-text" for="joinCode" data-i18n="haveCode"></label>
@@ -106,7 +110,7 @@
     <!-- One phone conversation (built by phone.js) -->
     <main id="convo" class="hidden"></main>
 
-    <!-- Room / live: my language and name -->
+    <!-- Room / live / private translator: my language and name -->
     <div id="profile" class="screen hidden">
         <form class="card" id="profileForm" style="--accent: var(--a)">
             <button class="back-link" type="button" id="profileBack">← <span data-i18n="back"></span></button>
@@ -116,19 +120,20 @@
                 <div class="field-label" data-i18n="myLanguage"></div>
                 <div class="lang-choices" id="profileLangs"></div>
             </div>
-            <div class="field">
+            <div class="field" data-people-only>
                 <div class="field-label" data-i18n="yourName"></div>
                 <input class="text-input" id="profileName" maxlength="30" autocomplete="nickname" />
             </div>
-            <div class="field">
+            <div class="field" data-people-only>
                 <div class="field-label" data-i18n="gender"></div>
                 <div class="choices" id="profileGender"></div>
             </div>
             <button class="primary" type="submit" id="profileSubmit"></button>
+            <div class="talk-list hidden" id="savedTalks"></div>
         </form>
     </div>
 
-    <!-- Room / live screen (built by room.js) -->
+    <!-- Room / live / private translator screen (built by room.js) -->
     <main id="room" class="hidden"></main>
 
     <div id="toast" class="toast hidden"></div>

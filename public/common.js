@@ -26,6 +26,13 @@ export const STR = {
         liveWaiting: 'Waiting for the speaker to start…', liveIdleHost: 'Choose the speaker’s language and press Start',
         liveStopped: 'Live captions stopped', liveTimeLimit: 'Live captions stopped after the time limit',
         liveHint: 'Put the phone near the person speaking',
+        modeSolo: 'Private translator', modeSoloDesc: 'Follow a talk or presentation in your own language, just for you',
+        soloHint: 'Sit close to the speaker or a loudspeaker and keep the screen on. Use earphones for 🔊.',
+        soloLeave: 'Stop listening? The text stays saved on this device.', soloEnded: 'The session has ended. Your text is saved on this device.',
+        soloStopped: 'Listening stopped. Press Start to continue.', soloTimeLimit: 'Time limit reached. Press Start to continue.',
+        savedTalks: 'Saved talks (only on this device)', saveText: 'Save the text', nothingToSave: 'Nothing to save yet', copyText: 'Copy text',
+        textCopied: 'Text copied', download: 'Download', delete: 'Delete', deleteTalkConfirm: 'Delete this talk?',
+        storageFull: 'No space left on this device: the text is no longer being saved',
     },
     ru: {
         hold: 'Удерживай и говори', tapToStop: 'Нажми, чтобы закончить', listening: 'Слушаю…', translating: 'Перевожу…',
@@ -51,6 +58,13 @@ export const STR = {
         liveWaiting: 'Ждём, когда говорящий начнёт…', liveIdleHost: 'Выбери язык говорящего и нажми «Начать»',
         liveStopped: 'Субтитры остановлены', liveTimeLimit: 'Субтитры остановлены: время вышло',
         liveHint: 'Положи телефон рядом с тем, кто говорит',
+        modeSolo: 'Личный переводчик', modeSoloDesc: 'Следи за выступлением или презентацией на своём языке, только для тебя',
+        soloHint: 'Сядь поближе к выступающему или к колонке и не выключай экран. Для 🔊 нужны наушники.',
+        soloLeave: 'Закончить слушать? Текст останется на этом устройстве.', soloEnded: 'Сеанс завершён. Текст сохранён на этом устройстве.',
+        soloStopped: 'Прослушивание остановлено. Нажми «Начать», чтобы продолжить.', soloTimeLimit: 'Время вышло. Нажми «Начать», чтобы продолжить.',
+        savedTalks: 'Сохранённые выступления (только на этом устройстве)', saveText: 'Сохранить текст', nothingToSave: 'Пока нечего сохранять',
+        copyText: 'Скопировать текст', textCopied: 'Текст скопирован', download: 'Скачать', delete: 'Удалить',
+        deleteTalkConfirm: 'Удалить это выступление?', storageFull: 'На устройстве нет места: текст больше не сохраняется',
     },
     hu: {
         hold: 'Tartsd és beszélj', tapToStop: 'Koppints a befejezéshez', listening: 'Hallgatom…', translating: 'Fordítom…',
@@ -76,6 +90,14 @@ export const STR = {
         liveWaiting: 'Várjuk, hogy a beszélő elkezdje…', liveIdleHost: 'Válaszd ki a beszélő nyelvét, és nyomd meg az Indítást',
         liveStopped: 'Az élő felirat leállt', liveTimeLimit: 'Az élő felirat leállt, mert lejárt az idő',
         liveHint: 'Tedd a telefont a beszélő közelébe',
+        modeSolo: 'Személyes tolmács', modeSoloDesc: 'Kövess egy előadást a saját nyelveden, csak neked',
+        soloHint: 'Ülj közel az előadóhoz vagy egy hangszóróhoz, és hagyd bekapcsolva a képernyőt. A 🔊 funkcióhoz használj fülhallgatót.',
+        soloLeave: 'Befejezed a figyelést? A szöveg ezen az eszközön megmarad.',
+        soloEnded: 'A munkamenet véget ért. A szöveget elmentettük ezen az eszközön.',
+        soloStopped: 'A figyelés leállt. A folytatáshoz nyomd meg az Indítást.', soloTimeLimit: 'Lejárt az idő. A folytatáshoz nyomd meg az Indítást.',
+        savedTalks: 'Mentett előadások (csak ezen az eszközön)', saveText: 'Szöveg mentése', nothingToSave: 'Még nincs mit menteni',
+        copyText: 'Szöveg másolása', textCopied: 'Szöveg másolva', download: 'Letöltés', delete: 'Törlés', deleteTalkConfirm: 'Törlöd ezt az előadást?',
+        storageFull: 'Nincs több hely az eszközön: a szöveg mentése leállt',
     },
     hy: {
         hold: 'Պահիր ու խոսիր', tapToStop: 'Սեղմիր՝ ավարտելու համար', listening: 'Լսում եմ…', translating: 'Թարգմանում եմ…',
@@ -101,6 +123,13 @@ export const STR = {
         liveWaiting: 'Սպասում ենք, որ խոսողը սկսի…', liveIdleHost: 'Ընտրիր խոսողի լեզուն և սեղմիր «Սկսել»',
         liveStopped: 'Ենթագրերը դադարեցվեցին', liveTimeLimit: 'Ենթագրերը դադարեցվեցին՝ ժամանակը սպառվեց',
         liveHint: 'Հեռախոսը դիր խոսողի մոտ',
+        modeSolo: 'Անձնական թարգմանիչ', modeSoloDesc: 'Հետևիր ելույթին կամ շնորհանդեսին քո լեզվով, միայն քեզ համար',
+        soloHint: 'Նստիր խոսողին կամ բարձրախոսին մոտ և մի՛ անջատիր էկրանը։ 🔊-ի համար օգտագործիր ականջակալ։',
+        soloLeave: 'Ավարտե՞լ լսելը։ Տեքստը կմնա այս սարքում։', soloEnded: 'Նիստն ավարտվեց։ Տեքստը պահված է այս սարքում։',
+        soloStopped: 'Լսելը դադարեց։ Շարունակելու համար սեղմիր «Սկսել»։', soloTimeLimit: 'Ժամանակը սպառվեց։ Շարունակելու համար սեղմիր «Սկսել»։',
+        savedTalks: 'Պահված ելույթներ (միայն այս սարքում)', saveText: 'Պահել տեքստը', nothingToSave: 'Դեռ պահելու բան չկա', copyText: 'Պատճենել տեքստը',
+        textCopied: 'Տեքստը պատճենված է', download: 'Ներբեռնել', delete: 'Ջնջել', deleteTalkConfirm: 'Ջնջե՞լ այս ելույթը',
+        storageFull: 'Սարքում տեղ չկա. տեքստն այլևս չի պահվում',
     },
 };
 
@@ -124,7 +153,10 @@ export const store = {
     set(key, value) {
         try {
             localStorage.setItem(key, JSON.stringify(value));
-        } catch { /* storage full or disabled: the app still works */ }
+            return true;
+        } catch {
+            return false; // storage full or disabled: the app still works
+        }
     },
     remove(key) {
         try {
@@ -270,10 +302,11 @@ export function createSpeaker(fetchAudio) {
     async function next() {
         if (busy || !queue.length) return;
         busy = true;
-        const { text, lang, onError } = queue.shift();
+        const { text, lang, onError, maxWaiting } = queue.shift();
         try {
             const p = player();
             p.src = await urlFor(text, lang);
+            p.playbackRate = maxWaiting && queue.length ? 1.25 : 1; // more is waiting: catch up
             await p.play();
             await new Promise((r) => {
                 p.onended = r;
@@ -296,9 +329,10 @@ export function createSpeaker(fetchAudio) {
             busy = false;
             next();
         },
-        /** Play after whatever is already playing. */
-        enqueue(text, lang, onError) {
-            queue.push({ text, lang, onError });
+        /** Play after whatever is already playing. With `maxWaiting`, skips the oldest waiting texts when falling behind. */
+        enqueue(text, lang, onError, { maxWaiting = 0 } = {}) {
+            queue.push({ text, lang, onError, maxWaiting });
+            if (maxWaiting) queue.splice(0, queue.length - maxWaiting);
             next();
         },
         stop() {

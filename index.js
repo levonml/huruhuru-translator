@@ -132,7 +132,7 @@ roomApi.use(rateLimit({ max: Number(process.env.RATE_LIMIT_PER_MIN) || 40 }));
 
 roomApi.get('/qr.svg', async (req, res) => {
     const room = rooms.get(req.params.code);
-    if (!room) return res.status(404).end();
+    if (!room || room.type === 'solo') return res.status(404).end(); // private rooms have no invitation
     const proto = req.secure || req.get('x-forwarded-proto') === 'https' ? 'https' : req.protocol;
     const svg = await QRCode.toString(`${proto}://${req.get('host')}/?join=${room.code}`, { type: 'svg', margin: 1, errorCorrectionLevel: 'M' });
     res.set({ 'Content-Type': 'image/svg+xml', 'Cache-Control': 'private, max-age=3600' }).send(svg);

@@ -6,6 +6,7 @@ const NO_SPEECH_MS = 8000; // hands-free: give up if nobody speaks
 const MAX_MS = 60000;
 
 let stream = null;
+let streamDistant = false;
 let ctx = null;
 
 function pickMime() {
@@ -31,11 +32,14 @@ export function primeAudio() {
 }
 
 // The mic stream is kept open between turns: re-opening it costs time on every press.
-export async function getStream() {
-    if (stream && stream.getAudioTracks().every((t) => t.readyState === 'live')) return stream;
+// `distant`: the speaker is across the room. Noise suppression would remove faraway voices, so it is off.
+export async function getStream({ distant = false } = {}) {
+    if (stream && streamDistant === distant && stream.getAudioTracks().every((t) => t.readyState === 'live')) return stream;
+    releaseStream();
     stream = await navigator.mediaDevices.getUserMedia({
-        audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
+        audio: { echoCancellation: true, noiseSuppression: !distant, autoGainControl: true },
     });
+    streamDistant = distant;
     return stream;
 }
 

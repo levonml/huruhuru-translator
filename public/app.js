@@ -1,4 +1,4 @@
-// Entry point: pick a mode (one phone / room / live captions), access code, join links.
+// Entry point: pick a mode (one phone / room / live captions / private translator), access code, join links.
 import {
     cfg, $, h, show, applyI18n, uiLang, setUiLang, checkAccessCode, hasAccessCode, getAccessCode, setAuthHandler, t,
 } from './common.js';
@@ -60,6 +60,7 @@ const MODES = {
     phone: () => enterPhone(showModes),
     room: () => startCreate('chat', showModes),
     live: () => startCreate('live', showModes),
+    solo: () => startCreate('solo', showModes),
 };
 
 $('#modes').addEventListener('click', (e) => {

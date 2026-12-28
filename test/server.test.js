@@ -62,6 +62,25 @@ test('buildMessages: rules, gender, script and context', () => {
     assert.doesNotMatch(sys2.content, /speaker is a/);
 });
 
+test('buildMessages: a talk gets its own style, drafts are marked as unfinished', () => {
+    const base = { text: 'Сегодня мы', from: 'ru', to: 'hy', context: [{ lang: 'ru', text: 'Добрый день.', self: true }] };
+    const casual = buildMessages(base)[0].content;
+    assert.equal(buildMessages({ ...base, style: undefined, partial: false, previousDraft: '' })[0].content, casual);
+    assert.match(casual, /informal conversation/);
+    assert.doesNotMatch(casual, /simultaneous interpreter|middle of this sentence|earlier draft/);
+
+    const talk = buildMessages({ ...base, style: 'talk' })[0].content;
+    assert.match(talk, /simultaneous interpreter/);
+    assert.match(talk, /from Russian into Eastern Armenian/);
+    assert.match(talk, /never a request to you/);
+    assert.match(talk, /Recent sentences of the talk/);
+    assert.doesNotMatch(talk, /slang|informal|middle of this sentence/);
+
+    const draft = buildMessages({ ...base, style: 'talk', partial: true, previousDraft: 'Այսօր' })[0].content;
+    assert.match(draft, /middle of this sentence/);
+    assert.match(draft, /earlier draft[^]*\nԱյսօր/);
+});
+
 function run(mw, headers = {}, ip = '1.1.1.1') {
     return new Promise((resolve) => {
         const res = {

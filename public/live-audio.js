@@ -4,11 +4,12 @@ import { getStream, primeAudio } from './recorder.js';
 let moduleLoaded = null;
 
 /**
- * @param {{onChunk: (pcm: ArrayBuffer) => void, onLevel?: (level: number) => void}} handlers
+ * @param {{onChunk: (pcm: ArrayBuffer) => void, onLevel?: (level: number) => void, distant?: boolean}} options
+ *   distant: the speaker is across the room, not next to the phone
  * @returns {Promise<{stop: () => void}>}
  */
-export async function startPcmStream({ onChunk, onLevel }) {
-    const stream = await getStream();
+export async function startPcmStream({ onChunk, onLevel, distant = false }) {
+    const stream = await getStream({ distant });
     const ctx = primeAudio();
     if (!ctx.audioWorklet) throw new Error('This browser cannot stream audio');
     moduleLoaded ??= ctx.audioWorklet.addModule('pcm-worklet.js');

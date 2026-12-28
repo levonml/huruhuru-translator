@@ -149,6 +149,8 @@ test('live room: host audio becomes live text and translated sentences', async (
     assert.equal(seg.msg.translations.hu, `[hu] ${seg.msg.original}`);
     assert.equal(seg.msg.translations.en, `[en] ${seg.msg.original}`);
 
+    assert.ok(!host.events.some((e) => e.type === 'live-draft')); // drafts are for the private translator only
+
     // Guests' audio is ignored; stopping flushes and reports.
     host.send({ type: 'live-stop' });
     const stopped = await guest.wait((e) => e.type === 'live' && !e.running);
@@ -159,4 +161,59 @@ test('live room: host audio becomes live text and translated sentences', async (
     assert.equal((await post(`/api/rooms/${code}/turn`, { text: 'hi' }, { 'x-room-token': hj.you.token })).status, 400);
     host.ws.close();
     guest.ws.close();
+});
+
+test('private translator: drafts while speaking, then the finished sentence; nobody else gets in', async () => {
+    const { code, hostKey, type } = await (await post('/api/rooms', { type: 'solo' }, { 'x-access-code': 'code1' })).json();
+    assert.equal(type, 'solo');
+    const me = await client();
+    me.send({ type: 'join', code, hostKey, lang: 'hy' });
+    const joined = await me.wait((e) => e.type === 'joined');
+    assert.equal(joined.room.type, 'solo');
+
+    // A stranger who has the code can't join, and there is no QR code.
+    const stranger = await client();
+    stranger.send({ type: 'join', code, lang: 'en', hostKey: 'wrong' });
+    assert.equal((await stranger.wait((e) => e.type === 'error')).code, 'room-not-found');
+    assert.equal((await fetch(`${BASE}/api/rooms/${code}/qr.svg`)).status, 404);
+
+    me.send({ type: 'live-start', lang: 'ru' });
+    await me.wait((e) => e.type === 'live' && e.running);
+    const frame = Buffer.alloc(9600);
+    for (let i = 0; i < 20; i++) me.ws.send(frame); // four words: not a sentence yet
+    const draft = await me.wait((e) => e.type === 'live-draft');
+    assert.match(draft.text, /^\[hy\] word1 word2 word3/);
+    assert.ok(!me.events.some((e) => e.type === 'msg'));
+
+    for (let i = 0; i < 10; i++) me.ws.send(frame); // the sentence ends
+    const seg = await me.wait((e) => e.type === 'msg' && e.msg.status === 'done');
+    assert.equal(seg.msg.original, 'word1 word2 word3 word4 word5 word6.');
+    assert.equal(seg.msg.translations.hy, `[hy] ${seg.msg.original}`);
+
+    // Coming back after a lost connection works with the token.
+    const again = await client();
+    again.send({ type: 'join', code, token: joined.you.token, lang: 'hy' });
+    assert.equal((await again.wait((e) => e.type === 'joined')).messages.length, 1);
+    again.ws.close();
+
+    // Leaving deletes everything at once.
+    me.send({ type: 'leave' });
+    await new Promise((r) => me.ws.on('close', r));
+    stranger.events.length = 0;
+    stranger.send({ type: 'join', code, token: joined.you.token, lang: 'hy' });
+    assert.equal((await stranger.wait((e) => e.type === 'error')).code, 'room-not-found');
+    stranger.ws.close();
+});
+
+test('private translator: no drafts when the speaker already talks my language', async () => {
+    const { code, hostKey } = await (await post('/api/rooms', { type: 'solo' }, { 'x-access-code': 'code1' })).json();
+    const me = await client();
+    me.send({ type: 'join', code, hostKey, lang: 'ru' });
+    await me.wait((e) => e.type === 'joined');
+    me.send({ type: 'live-start', lang: 'ru' });
+    for (let i = 0; i < 30; i++) me.ws.send(Buffer.alloc(9600));
+    const seg = await me.wait((e) => e.type === 'msg' && e.msg.status === 'done');
+    assert.deepEqual(seg.msg.translations, {});
+    assert.ok(!me.events.some((e) => e.type === 'live-draft'));
+    me.send({ type: 'leave' });
 });
